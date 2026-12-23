@@ -1,0 +1,112 @@
+{
+  "name": "dogsc-studio",
+  "productName": "DogSC",
+  "version": "0.1.0",
+  "description": "DogSC Studio — unofficial Windows screen recorder and editor based on laogou717/dogsc and wyfirstname/dogsc-desktop",
+  "main": "dist/main/index.js",
+  "private": true,
+  "author": "Latina-collab and DogSC Windows contributors",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build:renderer": "vite build",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:preload": "tsc -p tsconfig.preload.json",
+    "build": "vite build && tsc -p tsconfig.main.json && tsc -p tsconfig.preload.json",
+    "start": "node scripts/launch.mjs",
+    "dev:electron": "pnpm run build && node scripts/launch.mjs",
+    "capture": "node scripts/capture-ui.mjs",
+    "dist": "pnpm run build && electron-builder --win portable",
+    "upstream:check": "node scripts/check-upstream.mjs",
+    "verify:windows": "node --test scripts/verify-windows.mjs",
+    "verify:stage1": "node --test scripts/verify-stage1-storage.mjs && node scripts/verify-stage1-model.mjs && node scripts/verify-stage1-e2e.mjs",
+    "verify:stage2": "node scripts/verify-stage2-e2e.mjs",
+    "verify:editing": "node scripts/verify-editing.mjs",
+    "verify:editing-ui": "node scripts/verify-editing-ui.mjs",
+    "verify:batch1": "node scripts/verify-batch1.mjs",
+    "verify:model": "node scripts/verify-model.mjs",
+    "verify:render-ui": "node scripts/verify-render-ui.mjs",
+    "verify:export-ui": "node scripts/verify-export-ui.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "@ant-design/icons": "^5.5.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "antd": "^5.22.2",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "@types/node": "20.19.43",
+    "esbuild": "0.25.12"
+  },
+  "build": {
+    "appId": "com.dogsc.windows",
+    "productName": "DogSC",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.DogSC.txt"
+      },
+      {
+        "from": "LICENSE.upstream",
+        "to": "LICENSE.upstream.txt"
+      },
+      {
+        "from": "build/icon.ico",
+        "to": "dogsc.ico"
+      },
+      {
+        "from": "node_modules/ffmpeg-static/ffmpeg.exe",
+        "to": "ffmpeg/ffmpeg.exe"
+      },
+      {
+        "from": "THIRD_PARTY_LICENSES.md",
+        "to": "THIRD_PARTY_LICENSES.md"
+      },
+      {
+        "from": "scripts/local-asr-runner.py",
+        "to": "scripts/local-asr-runner.py"
+      },
+      {
+        "from": "scripts/local-translate-runner.py",
+        "to": "scripts/local-translate-runner.py"
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "DogSC-${version}-win-x64-portable.${ext}"
+    },
+    "portable": {
+      "artifactName": "DogSC-${version}-win-x64-portable.${ext}",
+      "unpackDirName": "DogSC"
+    },
+    "compression": "maximum"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Latina-collab/dogsc-studio.git"
+  }
+}
